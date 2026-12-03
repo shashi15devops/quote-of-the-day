@@ -1,0 +1,14 @@
+# Terraform downloaded providers and plugins
+**/.terraform/
+
+# Terraform state files
+*.tfstate
+*.tfstate.*
+
+# Terraform variable files (may contain secrets)
+*.tfvars
+
+
+# Terraform crash logs
+crash.log
+crash.*.log
