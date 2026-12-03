@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: qotd
-          image: 458781646744.dkr.ecr.ap-south-1.amazonaws.com/quote-of-the-day:latest
+          image: 458781646744.dkr.ecr.ap-south-1.amazonaws.com/quote-of-the-day:v1
           ports:
             - containerPort: 80
           imagePullPolicy: Always
