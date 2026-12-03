@@ -1,8 +1,6 @@
-
 pipeline {
     agent any
 
-    // Defining Environment Variables
     environment {
         AWS_REGION = "ap-south-1"
         ECR_ACCOUNT_ID = "458781646744"
@@ -15,6 +13,19 @@ pipeline {
         stage('Checkout the Code') {
             steps {
                 checkout scm
+            }
+        }
+
+        stage('Verify AWS Credentials') {
+            steps {
+                withCredentials([[
+                    $class: 'AmazonWebServicesCredentialsBinding',
+                    credentialsId: 'aws-creds'
+                ]]) {
+                    sh '''
+                        aws sts get-caller-identity
+                    '''
+                }
             }
         }
 
@@ -53,9 +64,15 @@ pipeline {
 
         stage('Deploy to Kubernetes') {
             steps {
-                sh '''
-                    kubectl apply -f k8s/quote-deployment.yaml
-                '''
+                withCredentials([[
+                    $class: 'AmazonWebServicesCredentialsBinding',
+                    credentialsId: 'aws-creds'
+                ]]) {
+                    sh '''
+                        kubectl get nodes
+                        kubectl apply -f k8s/quote-deployment.yaml
+                    '''
+                }
             }
         }
     }
